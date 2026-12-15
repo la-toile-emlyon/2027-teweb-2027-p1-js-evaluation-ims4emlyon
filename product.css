@@ -226,3 +226,13 @@
     align-items: stretch;
   }
 }
+
+
+
+.product-card {
+  position: relative;
+}
+
+.favorite-button {
+  z-index: 2;
+}
