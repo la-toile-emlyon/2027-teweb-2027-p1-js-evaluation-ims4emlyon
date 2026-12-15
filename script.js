@@ -21,7 +21,7 @@ function createProductCard(phone){
           <div class="product-info"> 
             <div class="spaced"> 
               <p class="product-rating"> ★ ${phone.rating}  </p> 
-              <p> ${phone.stock} en stock </p>
+              <p> ${phone.stock} <br> en stock </p>
             </div>
             <p class="product-price"> ${phone.price} €</p></div>
         </div>   
