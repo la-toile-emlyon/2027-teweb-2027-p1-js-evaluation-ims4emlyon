@@ -40,14 +40,16 @@ function createProductCard(phone){
 
 function ShowOnlySelectedSorted(){
 
-  /* to do: readind filtering elements state */
+  /* for manual testing, it is ok */
+  /* for reading elements state is not ok */
+  /* for manual testing, it is ok: reading filtering elements state is not ok */
   let maxPrice        = 400                       ;
   let filter          = false      ;
-  let brandCriteria   = "Samsung"                  ;
+  let brandCriteria   = "Samsung"  //  | "Oppo" |  "Apple"  ...             
   let sort            = true                               ;
   let sortingCriteria =  "rating" ;  /*  alpha" | "price" */
   let a2z             = true ;
-  /* to do: readind filtering elements state to remove the manual values used for testing the function */
+  /* to do: reading filtering elements state to remove the manual values used for testing the function */
 
   let htmlInsertLocation = document.getElementById("productsContainer") ;
 
@@ -94,8 +96,20 @@ fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   }
   activateFavButton() ;
 
-  let filterButton = document.getElementsByClassName("button-primary")[0]
-  filterButton.addEventListener('click', ShowOnlySelectedSorted )
+  let html_filterButton = document.getElementsByClassName("button-primary")[0]
+  html_filterButton.addEventListener('click', ShowOnlySelectedSorted )
+
+  let html_inputMaxPrice = document.getElementById("max-price")
+  let html_labelMaxPrice = document.getElementsByClassName("control-hint")[0]
+
+  html_inputMaxPrice.addEventListener('change', 
+    function () {
+      html_labelMaxPrice.innerHTML = Number(((html_inputMaxPrice.value ) * 1100) / (1100)); 
+    } 
+  )
+
+let html_selectBrand = document.getElementsByClassName("brand-filter")[0]
+let html_inputOrderCriteria = document.getElementById("sort-products")
 
 });
 
